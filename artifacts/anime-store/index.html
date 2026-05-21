@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS GEAR — Premium Anime & Gaming Accessories</title>
+  <meta name="description" content="Elevate your setup with NEXUS GEAR — premium anime and gaming accessories engineered for the next generation." />
+  <meta property="og:title" content="NEXUS GEAR — Premium Anime & Gaming Accessories" />
+  <meta property="og:description" content="Dominate your universe with next-gen gaming headsets and anime accessories." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            space: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --purple: #a855f7;
+      --purple-light: #c084fc;
+      --purple-dark: #7c3aed;
+      --cyan: #22d3ee;
+      --cyan-light: #67e8f9;
+      --cyan-dark: #06b6d4;
+      --bg: #060610;
+      --bg-card: #0d0d20;
+    }
+
+    html { background: var(--bg); }
+
+    body {
+      background: var(--bg);
+      font-family: 'Space Grotesk', sans-serif;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-dark); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+    /* Grid BG */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(168,85,247,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Neon text */
+    .neon-text-purple { color: var(--purple); text-shadow: 0 0 20px rgba(168,85,247,0.55), 0 0 40px rgba(168,85,247,0.25); }
+    .neon-text-cyan   { color: var(--cyan);   text-shadow: 0 0 20px rgba(34,211,238,0.55), 0 0 40px rgba(34,211,238,0.25); }
+
+    /* Gradient text */
+    .g-purple { background: linear-gradient(135deg, #c084fc, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .g-cyan   { background: linear-gradient(135deg, #67e8f9, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .g-mixed  { background: linear-gradient(135deg, #c084fc 0%, #22d3ee 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* Neon borders */
+    .nb-purple { border: 1px solid rgba(168,85,247,0.35); box-shadow: 0 0 14px rgba(168,85,247,0.1), inset 0 0 12px rgba(168,85,247,0.03); }
+    .nb-cyan   { border: 1px solid rgba(34,211,238,0.3); box-shadow: 0 0 14px rgba(34,211,238,0.08), inset 0 0 12px rgba(34,211,238,0.03); }
+
+    /* Glow orbs */
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+    .orb-p { background: radial-gradient(circle, rgba(124,58,237,0.22), transparent 70%); }
+    .orb-c { background: radial-gradient(circle, rgba(6,182,212,0.16), transparent 70%); }
+
+    /* Scan line */
+    .scan-line {
+      position: absolute; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168,85,247,0.35), transparent);
+      animation: scanLine 6s linear infinite; pointer-events: none;
+    }
+    @keyframes scanLine {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(100vh); }
+    }
+
+    /* Float */
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-16px); }
+    }
+    .float-anim { animation: float 6s ease-in-out infinite; }
+
+    /* Shimmer button sweep */
+    .btn-p {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      border: 1px solid rgba(168,85,247,0.5);
+      box-shadow: 0 0 18px rgba(168,85,247,0.28), 0 4px 20px rgba(0,0,0,0.4);
+      transition: all .3s ease; position: relative; overflow: hidden;
+    }
+    .btn-p::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transition: left .5s ease;
+    }
+    .btn-p:hover::before { left: 100%; }
+    .btn-p:hover { box-shadow: 0 0 30px rgba(168,85,247,0.5), 0 6px 28px rgba(0,0,0,0.45); transform: translateY(-2px); }
+    .btn-p:active { transform: translateY(0); }
+
+    .btn-c {
+      background: transparent;
+      border: 1px solid rgba(34,211,238,0.45);
+      box-shadow: 0 0 14px rgba(34,211,238,0.08);
+      transition: all .3s ease;
+    }
+    .btn-c:hover {
+      background: rgba(34,211,238,0.06);
+      border-color: rgba(34,211,238,0.75);
+      box-shadow: 0 0 26px rgba(34,211,238,0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Product card */
+    .p-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(168,85,247,0.13);
+      transition: all .4s ease; position: relative; overflow: hidden;
+    }
+    .p-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168,85,247,0.55), rgba(34,211,238,0.35), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .p-card:hover::before { opacity: 1; }
+    .p-card:hover { border-color: rgba(168,85,247,0.38); box-shadow: 0 8px 36px rgba(168,85,247,0.1), 0 0 0 1px rgba(168,85,247,0.08); transform: translateY(-4px); }
+    .p-card.selected { border-color: rgba(168,85,247,0.55); box-shadow: 0 0 28px rgba(168,85,247,0.18), 0 8px 36px rgba(0,0,0,0.4); }
+
+    /* Product image area */
+    .p-img { background: linear-gradient(135deg, #1a0a3a 0%, #0a1a3a 50%, #1a0a3a 100%); position: relative; overflow: hidden; }
+
+    /* Review card */
+    .r-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.055); transition: all .3s ease; }
+    .r-card:hover { border-color: rgba(168,85,247,0.22); box-shadow: 0 4px 22px rgba(168,85,247,0.07); }
+
+    /* FAQ */
+    .faq-item { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.055); transition: all .3s ease; }
+    .faq-item.open { border-color: rgba(168,85,247,0.28); box-shadow: 0 0 18px rgba(168,85,247,0.05); }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .faq-body.open { max-height: 280px; }
+
+    /* Form */
+    .f-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e2e8f0; transition: all .3s ease; outline: none;
+    }
+    .f-input:focus { border-color: rgba(168,85,247,0.55); box-shadow: 0 0 0 3px rgba(168,85,247,0.11); background: rgba(168,85,247,0.03); }
+    .f-input::placeholder { color: rgba(255,255,255,0.28); }
+    .f-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a855f7' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .f-select option { background: #0d0d20; color: #e2e8f0; }
+
+    /* Badge */
+    .bdg { font-family:'Orbitron',sans-serif; font-size:.58rem; letter-spacing:.1em; font-weight:700; text-transform:uppercase; padding:3px 8px; border-radius:3px; }
+    .bdg-p { background:rgba(168,85,247,.13); border:1px solid rgba(168,85,247,.38); color:#c084fc; }
+    .bdg-c { background:rgba(34,211,238,.09); border:1px solid rgba(34,211,238,.3); color:#67e8f9; }
+    .bdg-g { background:rgba(34,197,94,.09); border:1px solid rgba(34,197,94,.3); color:#4ade80; }
+    .bdg-o { background:rgba(249,115,22,.09); border:1px solid rgba(249,115,22,.3); color:#fb923c; }
+
+    /* Stars */
+    .s-on { color:#fbbf24; } .s-off { color:rgba(255,255,255,0.18); }
+
+    /* Divider */
+    .ndiv { height:1px; background:linear-gradient(90deg, transparent, rgba(168,85,247,.35), rgba(34,211,238,.25), transparent); }
+
+    /* Trust item */
+    .t-item { background:var(--bg-card); border:1px solid rgba(255,255,255,.055); transition:all .3s; border-radius:12px; padding:18px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+    .t-item:hover { border-color:rgba(168,85,247,.18); box-shadow:0 4px 18px rgba(168,85,247,.06); }
+
+    /* Ticker */
+    .ticker-wrap { overflow:hidden; background:rgba(168,85,247,.07); border-top:1px solid rgba(168,85,247,.12); border-bottom:1px solid rgba(168,85,247,.12); }
+    .ticker-track { display:flex; animation:ticker 30s linear infinite; white-space:nowrap; }
+    @keyframes ticker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+    .t-item-text { flex-shrink:0; padding:10px 28px; font-family:'Orbitron',sans-serif; font-size:.68rem; letter-spacing:.14em; color:rgba(168,85,247,.65); }
+    .t-sep { color:rgba(34,211,238,.45); }
+
+    /* Price */
+    .price-main { font-family:'Orbitron',sans-serif; font-size:2.1rem; font-weight:800; background:linear-gradient(135deg,#c084fc,#22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .price-old { color:rgba(255,255,255,.3); text-decoration:line-through; font-size:1.05rem; }
+
+    /* Qty */
+    .qty-btn { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:6px; cursor:pointer; transition:all .2s; color:#e2e8f0; }
+    .qty-btn:hover { background:rgba(168,85,247,.14); border-color:rgba(168,85,247,.45); color:#c084fc; }
+
+    /* Particles */
+    .ptcl { position:absolute; border-radius:50%; pointer-events:none; animation:ptcl-rise linear infinite; }
+    @keyframes ptcl-rise { 0% { transform:translateY(0) rotate(0deg); opacity:0; } 10% { opacity:1; } 90% { opacity:1; } 100% { transform:translateY(-100vh) rotate(720deg); opacity:0; } }
+
+    /* Reveal on scroll */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.vis { opacity:1; transform:translateY(0); }
+
+    /* Overlay */
+    #overlay { display:none; position:fixed; inset:0; background:rgba(6,6,16,.92); backdrop-filter:blur(14px); z-index:9999; align-items:center; justify-content:center; }
+    #overlay.show { display:flex; }
+
+    /* Nav */
+    nav { backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+
+    /* Color swatches */
+    .swatch { width:26px; height:26px; border-radius:50%; cursor:pointer; border:2px solid transparent; transition:all .2s; }
+    .swatch.sel, .swatch:hover { border-color:rgba(168,85,247,.8); box-shadow:0 0 9px rgba(168,85,247,.4); transform:scale(1.15); }
+
+    @keyframes pulse-ring { 0%,100% { box-shadow:0 0 0 0 rgba(168,85,247,.45); } 50% { box-shadow:0 0 0 16px rgba(168,85,247,0); } }
+    .pulse-ring { animation:pulse-ring 2s cubic-bezier(.4,0,.6,1) infinite; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[rgba(6,6,16,0.82)] border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-purple-600/30">
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="font-orbitron font-black text-lg tracking-widest"><span class="g-purple">NEXUS</span><span class="g-cyan">GEAR</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#products" class="text-sm text-white/55 hover:text-white transition-colors tracking-wide">Products</a>
+        <a href="#features" class="text-sm text-white/55 hover:text-white transition-colors tracking-wide">Features</a>
+        <a href="#reviews"  class="text-sm text-white/55 hover:text-white transition-colors tracking-wide">Reviews</a>
+        <a href="#faq"      class="text-sm text-white/55 hover:text-white transition-colors tracking-wide">FAQ</a>
+        <a href="#order" class="btn-p text-white font-semibold text-sm px-5 py-2 rounded-lg font-space tracking-wide">Order Now</a>
+      </div>
+      <button id="mob-btn" class="md:hidden p-2 text-white/65 hover:text-white">
+        <svg id="ico-open"  class="w-6 h-6"        fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="ico-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mob-menu" class="hidden md:hidden border-t border-white/5 bg-[rgba(6,6,16,0.94)] backdrop-blur-xl">
+    <div class="px-4 py-4 flex flex-col gap-4">
+      <a href="#products" class="text-sm text-white/65 hover:text-white py-2 transition-colors" onclick="closeMob()">Products</a>
+      <a href="#features" class="text-sm text-white/65 hover:text-white py-2 transition-colors" onclick="closeMob()">Features</a>
+      <a href="#reviews"  class="text-sm text-white/65 hover:text-white py-2 transition-colors" onclick="closeMob()">Reviews</a>
+      <a href="#faq"      class="text-sm text-white/65 hover:text-white py-2 transition-colors" onclick="closeMob()">FAQ</a>
+      <a href="#order" class="btn-p text-white text-sm text-center px-5 py-3 rounded-lg font-semibold" onclick="closeMob()">Order Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden grid-bg pt-16">
+  <div class="orb orb-p w-[600px] h-[600px] -top-32 -left-32 opacity-55"></div>
+  <div class="orb orb-c w-[500px] h-[500px] -bottom-32 -right-32 opacity-45"></div>
+  <div class="scan-line"></div>
+  <div id="ptcls" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Copy -->
+      <div class="text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bdg bdg-p px-3 py-1.5 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+          NEW SEASON DROP — LIMITED STOCK
+        </div>
+
+        <h1 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6">
+          <span class="block text-white">DOMINATE</span>
+          <span class="block g-mixed">YOUR</span>
+          <span class="block text-white">UNIVERSE</span>
+        </h1>
+
+        <p class="text-white/55 text-lg sm:text-xl leading-relaxed mb-5 max-w-lg mx-auto lg:mx-0 font-inter">
+          Premium anime &amp; gaming accessories engineered for those who refuse to settle.
+          Military-grade precision meets next-gen aesthetics.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-10 justify-center lg:justify-start">
+          <span class="bdg bdg-c">⚡ 7.1 Surround Sound</span>
+          <span class="bdg bdg-p">🎮 Pro-Grade Build</span>
+          <span class="bdg bdg-g">✓ 2-Year Warranty</span>
+        </div>
+
+        <div class="flex items-end gap-4 mb-8 justify-center lg:justify-start">
+          <div class="price-main">$89.99</div>
+          <div class="price-old mb-2">$149.99</div>
+          <div class="bdg bdg-o mb-2">40% OFF</div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="#order" class="btn-p text-white font-bold text-base px-8 py-4 rounded-xl font-space tracking-wide flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Order Now — $89.99
+          </a>
+          <a href="#products" class="btn-c text-[#67e8f9] font-semibold text-base px-8 py-4 rounded-xl font-space tracking-wide flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Explore Products
+          </a>
+        </div>
+
+        <div class="flex items-center gap-8 mt-10 justify-center lg:justify-start">
+          <div class="text-center">
+            <div class="font-orbitron font-black text-xl g-purple">12K+</div>
+            <div class="text-xs text-white/38 mt-0.5 tracking-wide">SOLD</div>
+          </div>
+          <div class="w-px h-8 bg-white/10"></div>
+          <div class="text-center">
+            <div class="font-orbitron font-black text-xl g-cyan">4.9★</div>
+            <div class="text-xs text-white/38 mt-0.5 tracking-wide">RATING</div>
+          </div>
+          <div class="w-px h-8 bg-white/10"></div>
+          <div class="text-center">
+            <div class="font-orbitron font-black text-xl text-white">98%</div>
+            <div class="text-xs text-white/38 mt-0.5 tracking-wide">HAPPY</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="relative flex items-center justify-center">
+        <div class="relative w-full max-w-md mx-auto float-anim">
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-purple-600/18 to-cyan-500/10 blur-3xl scale-125"></div>
+          <div class="relative p-img rounded-3xl aspect-square flex items-center justify-center nb-purple">
+            <div class="absolute top-4 left-4 bdg bdg-p animate-pulse">FEATURED</div>
+            <div class="absolute bottom-4 right-4 bdg bdg-c">PRO EDITION</div>
+
+            <div class="flex flex-col items-center gap-5 z-10">
+              <svg class="w-48 h-48 opacity-90" viewBox="0 0 200 200" fill="none">
+                <defs>
+                  <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#c084fc"/><stop offset="100%" style="stop-color:#22d3ee"/>
+                  </linearGradient>
+                  <linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.55"/><stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.35"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 40 110 Q 40 40 100 40 Q 160 40 160 110" stroke="url(#hg1)" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <rect x="20" y="100" width="40" height="55" rx="14" fill="url(#hg2)" stroke="url(#hg1)" stroke-width="1.8"/>
+                <rect x="28" y="108" width="24" height="39" rx="8" fill="rgba(168,85,247,0.14)"/>
+                <rect x="140" y="100" width="40" height="55" rx="14" fill="url(#hg2)" stroke="url(#hg1)" stroke-width="1.8"/>
+                <rect x="148" y="108" width="24" height="39" rx="8" fill="rgba(34,211,238,0.11)"/>
+                <path d="M 25 148 Q 10 162 12 177" stroke="url(#hg1)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="12" cy="179" r="5" fill="url(#hg1)"/>
+                <circle cx="40" cy="127" r="3" fill="#c084fc" opacity="0.85"/>
+                <circle cx="160" cy="127" r="3" fill="#22d3ee" opacity="0.85"/>
+              </svg>
+              <div class="text-center">
+                <div class="font-orbitron font-black text-lg g-mixed tracking-widest">NEXUS PRO X1</div>
+                <div class="text-white/38 text-xs tracking-widest mt-1">GAMING HEADSET</div>
+              </div>
+            </div>
+
+            <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-purple-500/55 rounded-tl"></div>
+            <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-cyan-500/55 rounded-tr"></div>
+            <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-purple-500/55 rounded-bl"></div>
+            <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-cyan-500/55 rounded-br"></div>
+          </div>
+        </div>
+
+        <div class="absolute top-6 -left-4 bg-[rgba(13,13,32,0.92)] nb-purple rounded-xl px-3 py-2 hidden lg:flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+          <span class="text-xs font-space text-white/75">50mm Drivers</span>
+        </div>
+        <div class="absolute bottom-16 -right-4 bg-[rgba(13,13,32,0.92)] nb-cyan rounded-xl px-3 py-2 hidden lg:flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
+          <span class="text-xs font-space text-white/75">3D Audio Engine</span>
+        </div>
+        <div class="absolute top-1/2 -right-6 bg-[rgba(13,13,32,0.92)] border border-orange-500/28 rounded-xl px-3 py-2 hidden lg:flex items-center gap-2">
+          <span class="text-orange-400 text-xs">🔥</span>
+          <span class="text-xs font-space text-white/75">Trending #1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap py-1">
+  <div class="ticker-track">
+    <span class="t-item-text">⚡ FREE SHIPPING OVER $50</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🎮 LIMITED SEASON DROP</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🏆 RATED #1 GAMING HEADSET 2025</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🛡️ 2-YEAR WARRANTY</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🚀 SHIPS WITHIN 24 HOURS</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">💜 12,000+ UNITS SOLD</span><span class="t-item-text t-sep">✦</span>
+    <!-- duplicate for loop -->
+    <span class="t-item-text">⚡ FREE SHIPPING OVER $50</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🎮 LIMITED SEASON DROP</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🏆 RATED #1 GAMING HEADSET 2025</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🛡️ 2-YEAR WARRANTY</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">🚀 SHIPS WITHIN 24 HOURS</span><span class="t-item-text t-sep">✦</span>
+    <span class="t-item-text">💜 12,000+ UNITS SOLD</span><span class="t-item-text t-sep">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-24 relative overflow-hidden">
+  <div class="orb orb-p w-[400px] h-[400px] top-20 -right-20 opacity-28"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 bdg bdg-c mb-4">PRODUCT SHOWCASE</div>
+      <h2 class="font-orbitron font-black text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+        Choose Your <span class="g-purple">Build</span>
+      </h2>
+      <p class="text-white/48 max-w-xl mx-auto font-inter">Four editions — each engineered to dominate. Find the one that matches your playstyle.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+
+      <!-- Card 1 — Phantom Edition -->
+      <div class="p-card selected rounded-2xl overflow-hidden cursor-pointer reveal" onclick="pickProduct(this,'NEXUS PRO X1 — Phantom Edition','89.99')">
+        <div class="p-img h-52 flex items-center justify-center relative">
+          <div class="absolute inset-0 bg-gradient-to-br from-purple-900/35 to-transparent"></div>
+          <svg class="w-28 h-28 z-10" viewBox="0 0 120 120" fill="none">
+            <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#c084fc"/><stop offset="100%" style="stop-color:#7c3aed"/></linearGradient></defs>
+            <path d="M22 68 Q22 22 60 22 Q98 22 98 68" stroke="url(#g1)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <rect x="10" y="60" width="25" height="34" rx="9" fill="rgba(168,85,247,.18)" stroke="#a855f7" stroke-width="1.5"/>
+            <rect x="85" y="60" width="25" height="34" rx="9" fill="rgba(168,85,247,.18)" stroke="#a855f7" stroke-width="1.5"/>
+            <circle cx="23" cy="77" r="2.5" fill="#c084fc"/><circle cx="97" cy="77" r="2.5" fill="#c084fc"/>
+          </svg>
+          <div class="absolute top-3 left-3 bdg bdg-o">BEST SELLER</div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between mb-2">
+            <div><h3 class="font-space font-bold text-white text-sm">NEXUS PRO X1</h3><p class="text-white/38 text-xs mt-0.5">Phantom Edition</p></div>
+            <div class="bdg bdg-p">PRO</div>
+          </div>
+          <div class="flex gap-0.5 mb-3"><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="text-white/38 text-xs ml-1">(847)</span></div>
+          <div class="flex items-center justify-between">
+            <div><span class="font-orbitron font-black text-sm g-purple">$89.99</span><span class="price-old text-xs ml-2">$149</span></div>
+            <span class="bdg bdg-g">In Stock</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1"><span class="bdg bdg-c">7.1 Surround</span><span class="bdg bdg-p">RGB</span></div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Crimson Wave -->
+      <div class="p-card rounded-2xl overflow-hidden cursor-pointer reveal" onclick="pickProduct(this,'NEXUS ELITE X2 — Crimson Wave','119.99')">
+        <div class="p-img h-52 flex items-center justify-center relative" style="background:linear-gradient(135deg,#1a0a20,#2a0a1a,#1a0a20)">
+          <svg class="w-28 h-28 z-10" viewBox="0 0 120 120" fill="none">
+            <defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f87171"/><stop offset="100%" style="stop-color:#dc2626"/></linearGradient></defs>
+            <path d="M22 68 Q22 22 60 22 Q98 22 98 68" stroke="url(#g2)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <rect x="10" y="60" width="25" height="34" rx="9" fill="rgba(248,113,113,.14)" stroke="#f87171" stroke-width="1.5"/>
+            <rect x="85" y="60" width="25" height="34" rx="9" fill="rgba(248,113,113,.14)" stroke="#f87171" stroke-width="1.5"/>
+            <circle cx="23" cy="77" r="2.5" fill="#f87171"/><circle cx="97" cy="77" r="2.5" fill="#f87171"/>
+            <path d="M18 88 Q8 98 10 110" stroke="#f87171" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="10" cy="112" r="3.5" fill="#f87171"/>
+          </svg>
+          <div class="absolute top-3 left-3" style="font-family:Orbitron,sans-serif;font-size:.58rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);color:#f87171">NEW</div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between mb-2">
+            <div><h3 class="font-space font-bold text-white text-sm">NEXUS ELITE X2</h3><p class="text-white/38 text-xs mt-0.5">Crimson Wave</p></div>
+            <div style="font-family:Orbitron,sans-serif;font-size:.58rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.32);color:#f87171">ELITE</div>
+          </div>
+          <div class="flex gap-0.5 mb-3"><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-off text-xs">★</span><span class="text-white/38 text-xs ml-1">(312)</span></div>
+          <div class="flex items-center justify-between">
+            <div><span class="font-orbitron font-black text-sm" style="background:linear-gradient(135deg,#f87171,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">$119.99</span><span class="price-old text-xs ml-2">$189</span></div>
+            <span class="bdg bdg-g">In Stock</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1"><span class="bdg bdg-c">Noise Cancel</span><span class="bdg bdg-o">Mic Arm</span></div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Celestial Blue -->
+      <div class="p-card rounded-2xl overflow-hidden cursor-pointer reveal" onclick="pickProduct(this,'NEXUS VOID X3 — Celestial Blue','74.99')">
+        <div class="p-img h-52 flex items-center justify-center relative" style="background:linear-gradient(135deg,#0a1020,#0a1a30,#0a1020)">
+          <svg class="w-28 h-28 z-10" viewBox="0 0 120 120" fill="none">
+            <defs><linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#67e8f9"/><stop offset="100%" style="stop-color:#3b82f6"/></linearGradient></defs>
+            <path d="M22 68 Q22 22 60 22 Q98 22 98 68" stroke="url(#g3)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <rect x="10" y="60" width="25" height="34" rx="9" fill="rgba(103,232,249,.11)" stroke="#67e8f9" stroke-width="1.5"/>
+            <rect x="85" y="60" width="25" height="34" rx="9" fill="rgba(103,232,249,.11)" stroke="#67e8f9" stroke-width="1.5"/>
+            <circle cx="23" cy="77" r="2.5" fill="#67e8f9"/><circle cx="97" cy="77" r="2.5" fill="#67e8f9"/>
+          </svg>
+          <div class="absolute top-3 left-3 bdg bdg-c">WIRELESS</div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between mb-2">
+            <div><h3 class="font-space font-bold text-white text-sm">NEXUS VOID X3</h3><p class="text-white/38 text-xs mt-0.5">Celestial Blue</p></div>
+            <div class="bdg bdg-c">WL</div>
+          </div>
+          <div class="flex gap-0.5 mb-3"><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="text-white/38 text-xs ml-1">(521)</span></div>
+          <div class="flex items-center justify-between">
+            <div><span class="font-orbitron font-black text-sm g-cyan">$74.99</span><span class="price-old text-xs ml-2">$129</span></div>
+            <span class="bdg bdg-g">In Stock</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1"><span class="bdg bdg-c">Bluetooth</span><span class="bdg bdg-p">30hr Battery</span></div>
+        </div>
+      </div>
+
+      <!-- Card 4 — Sakura Limited -->
+      <div class="p-card rounded-2xl overflow-hidden cursor-pointer reveal" onclick="pickProduct(this,'NEXUS ULTRA X4 — Sakura Limited','139.99')">
+        <div class="p-img h-52 flex items-center justify-center relative" style="background:linear-gradient(135deg,#1a0a18,#1a0820,#1a0a18)">
+          <svg class="w-28 h-28 z-10" viewBox="0 0 120 120" fill="none">
+            <defs><linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f9a8d4"/><stop offset="100%" style="stop-color:#ec4899"/></linearGradient></defs>
+            <path d="M22 68 Q22 22 60 22 Q98 22 98 68" stroke="url(#g4)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <rect x="10" y="60" width="25" height="34" rx="9" fill="rgba(249,168,212,.11)" stroke="#f9a8d4" stroke-width="1.5"/>
+            <rect x="85" y="60" width="25" height="34" rx="9" fill="rgba(249,168,212,.11)" stroke="#f9a8d4" stroke-width="1.5"/>
+            <circle cx="23" cy="77" r="2.5" fill="#f9a8d4"/><circle cx="97" cy="77" r="2.5" fill="#f9a8d4"/>
+            <path d="M18 88 Q8 98 10 110" stroke="#f9a8d4" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="10" cy="112" r="3.5" fill="#f9a8d4"/>
+          </svg>
+          <div class="absolute top-3 right-3" style="font-family:Orbitron,sans-serif;font-size:.58rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.32);color:#f9a8d4">LIMITED</div>
+          <div class="absolute bottom-3 left-3 bdg bdg-o">ONLY 50 LEFT</div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between mb-2">
+            <div><h3 class="font-space font-bold text-white text-sm">NEXUS ULTRA X4</h3><p class="text-white/38 text-xs mt-0.5">Sakura Limited Ed.</p></div>
+            <div style="font-family:Orbitron,sans-serif;font-size:.58rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:rgba(236,72,153,.09);border:1px solid rgba(236,72,153,.3);color:#f9a8d4">ULT</div>
+          </div>
+          <div class="flex gap-0.5 mb-3"><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="s-on text-xs">★</span><span class="text-white/38 text-xs ml-1">(189)</span></div>
+          <div class="flex items-center justify-between">
+            <div><span class="font-orbitron font-black text-sm" style="background:linear-gradient(135deg,#f9a8d4,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">$139.99</span><span class="price-old text-xs ml-2">$219</span></div>
+            <span class="bdg bdg-o">Low Stock</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1"><span class="bdg bdg-p">Anime Art</span><span class="bdg bdg-c">USB-C</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected banner -->
+    <div id="sel-bar" class="nb-purple rounded-2xl p-5 bg-[rgba(13,13,32,0.5)] backdrop-blur-sm reveal vis">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs text-white/38 tracking-widest font-orbitron mb-1">SELECTED</div>
+          <div id="sel-name" class="font-space font-bold text-white text-base">NEXUS PRO X1 — Phantom Edition</div>
+          <div id="sel-price" class="font-orbitron font-black text-xl g-mixed mt-0.5">$89.99</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center">
+            <button class="qty-btn" onclick="changeQty('sect',-1)">−</button>
+            <div id="qty-sect" class="qty-display w-12 h-9 flex items-center justify-center font-orbitron font-bold text-white">1</div>
+            <button class="qty-btn" onclick="changeQty('sect',1)">+</button>
+          </div>
+          <a href="#order" class="btn-p text-white font-bold px-6 py-3 rounded-xl font-space text-sm">Order This →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-45"></div>
+  <div class="orb orb-c w-[500px] h-[500px] -bottom-20 -left-20 opacity-22"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 bdg bdg-p mb-4">TECH SPECS</div>
+      <h2 class="font-orbitron font-black text-3xl sm:text-4xl lg:text-5xl text-white mb-4">Engineered to <span class="g-cyan">Dominate</span></h2>
+      <p class="text-white/48 max-w-xl mx-auto font-inter">Battle-tested components. Precision-tuned audio. Built for the elite.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
+
+      <div class="t-item reveal" style="background:linear-gradient(135deg,rgba(13,13,32,.9),rgba(20,10,40,.55))">
+        <div class="w-13 h-13 rounded-xl bg-purple-500/10 border border-purple-500/18 flex items-center justify-center p-3 mb-1">
+          <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+        </div>
+        <h3 class="font-space font-bold text-white text-sm">7.1 Virtual Surround</h3>
+        <p class="text-white/48 text-xs text-center font-inter">50mm neodymium drivers deliver 360° cinematic audio. Hear everything before they see you.</p>
+        <div class="bdg bdg-p mt-1">50mm · 20Hz–20kHz</div>
+      </div>
+
+      <div class="t-item reveal" style="background:linear-gradient(135deg,rgba(13,13,32,.9),rgba(10,20,30,.55))">
+        <div class="w-13 h-13 rounded-xl bg-cyan-500/10 border border-cyan-500/18 flex items-center justify-center p-3 mb-1">
+          <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+        </div>
+        <h3 class="font-space font-bold text-white text-sm">AI Noise Cancellation</h3>
+        <p class="text-white/48 text-xs text-center font-inter">ClearVoice AI kills 98% of background noise. Crystal-clear comms on every raid.</p>
+        <div class="bdg bdg-c mt-1">AI-Powered · Detachable Mic</div>
+      </div>
+
+      <div class="t-item reveal" style="background:linear-gradient(135deg,rgba(13,13,32,.9),rgba(18,12,28,.55))">
+        <div class="w-13 h-13 rounded-xl bg-purple-500/10 border border-purple-500/18 flex items-center justify-center p-3 mb-1">
+          <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
+        </div>
+        <h3 class="font-space font-bold text-white text-sm">Multi-Platform Support</h3>
+        <p class="text-white/48 text-xs text-center font-inter">PC, PS5, Xbox Series X, Nintendo Switch, and mobile. One headset — all platforms.</p>
+        <div class="bdg bdg-p mt-1">PC · PS5 · Xbox · Switch</div>
+      </div>
+
+      <div class="t-item reveal" style="background:linear-gradient(135deg,rgba(13,13,32,.9),rgba(20,12,8,.55))">
+        <div class="w-13 h-13 rounded-xl bg-orange-500/10 border border-orange-500/18 flex items-center justify-center p-3 mb-1">
+          <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="font-space font-bold text-white text-sm">Ultra-Low Latency</h3>
+        <p class="text-white/48 text-xs text-center font-inter">2.4GHz wireless with &lt;1ms latency. Zero lag, zero compromise, tournament-ready.</p>
+        <div class="bdg bdg-o mt-1">&lt;1ms · 2.4GHz Dongle</div>
+      </div>
+
+      <div class="t-item reveal" style="background:linear-gradient(135deg,rgba(13,13,32,.9),rgba(10,18,28,.55))">
+        <div class="w-13 h-13 rounded-xl bg-cyan-500/10 border border-cyan-500/18 flex items-center justify-center p-3 mb-1">
+          <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </div>
+        <h3 class="font-space font-bold text-white text-sm">30-Hour Battery</h3>
+        <p class="text-white/48 text-xs text-center font-inter">Marathon sessions covered. 3 hours of play from just 15 minutes on fast-charge.</p>
+        <div class="bdg bdg-c mt-1">30hr · 15min Fast Charge</div>
+      </div>
+
+      <div class="t-item reveal" style="background:linear-gradient(135deg,rgba(13,13,32,.9),rgba(15,10,30,.55))">
+        <div class="w-13 h-13 rounded-xl bg-purple-500/10 border border-purple-500/18 flex items-center justify-center p-3 mb-1">
+          <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h3 class="font-space font-bold text-white text-sm">Ergonomic Comfort</h3>
+        <p class="text-white/48 text-xs text-center font-inter">Memory foam ear cushions and adjustable aluminum headband. Built for 8+ hour sessions.</p>
+        <div class="bdg bdg-p mt-1">Memory Foam · Aluminum Frame</div>
+      </div>
+    </div>
+
+    <div class="ndiv mb-12"></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+      <div class="text-center"><div class="font-orbitron font-black text-4xl g-purple mb-2">50mm</div><div class="text-white/48 text-sm font-inter">Driver Size</div></div>
+      <div class="text-center"><div class="font-orbitron font-black text-4xl g-cyan mb-2">&lt;1ms</div><div class="text-white/48 text-sm font-inter">Latency</div></div>
+      <div class="text-center"><div class="font-orbitron font-black text-4xl text-white mb-2">30hr</div><div class="text-white/48 text-sm font-inter">Battery</div></div>
+      <div class="text-center"><div class="font-orbitron font-black text-4xl g-mixed mb-2">7.1</div><div class="text-white/48 text-sm font-inter">Surround</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="py-24 relative overflow-hidden">
+  <div class="orb orb-p w-[400px] h-[400px] top-0 right-0 opacity-18"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 bdg bdg-p mb-4">COMMUNITY VOICES</div>
+      <h2 class="font-orbitron font-black text-3xl sm:text-4xl lg:text-5xl text-white mb-4">Real <span class="g-mixed">Players,</span> Real Reviews</h2>
+      <div class="flex items-center justify-center gap-4 mt-3">
+        <div class="flex gap-0.5"><span class="s-on text-xl">★</span><span class="s-on text-xl">★</span><span class="s-on text-xl">★</span><span class="s-on text-xl">★</span><span class="s-on text-xl">★</span></div>
+        <span class="font-orbitron font-black text-2xl g-purple">4.9/5</span>
+        <span class="text-white/38 font-inter text-sm">from 2,400+ reviews</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="r-card rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">KZ</div>
+          <div class="flex-1"><div class="font-space font-semibold text-white text-sm">KiritoZero_X</div><div class="text-white/35 text-xs mt-0.5">Verified · Tokyo, Japan</div></div>
+          <div class="bdg bdg-p">Verified</div>
+        </div>
+        <div class="flex gap-0.5 mb-3"><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span></div>
+        <p class="text-white/65 text-sm font-inter leading-relaxed mb-3">"The surround sound is absolutely insane for anime. Every attack in SAO — it feels like you're inside the game. Best purchase of 2025, no contest."</p>
+        <div class="text-white/28 text-xs font-space">NEXUS PRO X1 — Phantom Edition</div>
+      </div>
+
+      <div class="r-card rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">NR</div>
+          <div class="flex-1"><div class="font-space font-semibold text-white text-sm">NightRaiderPro</div><div class="text-white/35 text-xs mt-0.5">Verified · Seoul, Korea</div></div>
+          <div class="bdg bdg-p">Verified</div>
+        </div>
+        <div class="flex gap-0.5 mb-3"><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span></div>
+        <p class="text-white/65 text-sm font-inter leading-relaxed mb-3">"Was skeptical at the price point but WOW. My mic clarity went from trash to tournament-level overnight. My KDA literally improved."</p>
+        <div class="text-white/28 text-xs font-space">NEXUS ELITE X2 — Crimson Wave</div>
+      </div>
+
+      <div class="r-card rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-600 to-blue-500 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">AS</div>
+          <div class="flex-1"><div class="font-space font-semibold text-white text-sm">AkiraShinkansen</div><div class="text-white/35 text-xs mt-0.5">Verified · Osaka, Japan</div></div>
+          <div class="bdg bdg-p">Verified</div>
+        </div>
+        <div class="flex gap-0.5 mb-3"><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span></div>
+        <p class="text-white/65 text-sm font-inter leading-relaxed mb-3">"Wore these for an 8-hour Elden Ring session — zero ear fatigue. The memory foam pads are on another level. The wireless never dropped once."</p>
+        <div class="text-white/28 text-xs font-space">NEXUS VOID X3 — Celestial Blue</div>
+      </div>
+
+      <div class="r-card rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-600 to-purple-500 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">SB</div>
+          <div class="flex-1"><div class="font-space font-semibold text-white text-sm">SakuraBlade99</div><div class="text-white/35 text-xs mt-0.5">Verified · Manila, PH</div></div>
+          <div class="bdg bdg-p">Verified</div>
+        </div>
+        <div class="flex gap-0.5 mb-3"><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-off">★</span></div>
+        <p class="text-white/65 text-sm font-inter leading-relaxed mb-3">"The Sakura Limited Edition is BEAUTIFUL. The packaging, the finish, the RGB pattern — it matches my entire battlestation perfectly. Already ordered a second."</p>
+        <div class="text-white/28 text-xs font-space">NEXUS ULTRA X4 — Sakura Limited</div>
+      </div>
+
+      <div class="r-card rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-600 to-teal-500 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">DX</div>
+          <div class="flex-1"><div class="font-space font-semibold text-white text-sm">DarkExecutor7</div><div class="text-white/35 text-xs mt-0.5">Verified · London, UK</div></div>
+          <div class="bdg bdg-p">Verified</div>
+        </div>
+        <div class="flex gap-0.5 mb-3"><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span></div>
+        <p class="text-white/65 text-sm font-inter leading-relaxed mb-3">"Coming from a $300 Astro headset — the Nexus Pro X1 genuinely competes. The soundstage is wider and the build is more premium. Insane value under $90."</p>
+        <div class="text-white/28 text-xs font-space">NEXUS PRO X1 — Phantom Edition</div>
+      </div>
+
+      <div class="r-card rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-600 to-orange-500 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">MH</div>
+          <div class="flex-1"><div class="font-space font-semibold text-white text-sm">MidnightHunter_</div><div class="text-white/35 text-xs mt-0.5">Verified · Dubai, UAE</div></div>
+          <div class="bdg bdg-p">Verified</div>
+        </div>
+        <div class="flex gap-0.5 mb-3"><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span><span class="s-on">★</span></div>
+        <p class="text-white/65 text-sm font-inter leading-relaxed mb-3">"Delivery was fast, packaging was premium — felt like unboxing a flagship phone. Support answered my setup question in 10 minutes. This team actually cares."</p>
+        <div class="text-white/28 text-xs font-space">NEXUS ELITE X2 — Crimson Wave</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BADGES -->
+<section class="py-16">
+  <div class="ndiv mb-14"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 reveal">
+      <div class="t-item text-center"><svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><div class="font-space font-bold text-white text-sm">2-Year Warranty</div><div class="text-white/38 text-xs">Full coverage</div></div>
+      <div class="t-item text-center"><svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg><div class="font-space font-bold text-white text-sm">Free Shipping</div><div class="text-white/38 text-xs">On orders over $50</div></div>
+      <div class="t-item text-center"><svg class="w-7 h-7 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 15v-1a4 4 0 00-4-4H8m0 0l3 3m-3-3l3-3m9 14V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16l4-2 2 2 2-2 2 2 2-2 4 2z"/></svg><div class="font-space font-bold text-white text-sm">30-Day Returns</div><div class="text-white/38 text-xs">Hassle-free refunds</div></div>
+      <div class="t-item text-center"><svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><div class="font-space font-bold text-white text-sm">Secure Checkout</div><div class="text-white/38 text-xs">SSL encrypted</div></div>
+    </div>
+  </div>
+  <div class="ndiv mt-14"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 relative overflow-hidden">
+  <div class="orb orb-p w-[300px] h-[300px] top-20 right-20 opacity-18"></div>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 bdg bdg-c mb-4">SUPPORT</div>
+      <h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white mb-4">Frequently Asked <span class="g-purple">Questions</span></h2>
+      <p class="text-white/48 font-inter">Everything you need to know before you gear up.</p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+
+      <div class="faq-item rounded-2xl reveal" id="f1">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq('f1')">
+          <span class="font-space font-semibold text-white text-sm sm:text-base pr-4">What platforms is the NEXUS headset compatible with?</span>
+          <svg class="w-5 h-5 text-purple-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body px-5"><p class="text-white/58 text-sm font-inter pb-5 leading-relaxed">Compatible with PC (Windows &amp; Mac), PlayStation 4/5, Xbox One/Series X|S, Nintendo Switch, and any device with a 3.5mm audio jack or Bluetooth. The 2.4GHz dongle is plug-and-play — no drivers needed.</p></div>
+      </div>
+
+      <div class="faq-item rounded-2xl reveal" id="f2">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq('f2')">
+          <span class="font-space font-semibold text-white text-sm sm:text-base pr-4">How long does shipping take? Do you ship internationally?</span>
+          <svg class="w-5 h-5 text-purple-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body px-5"><p class="text-white/58 text-sm font-inter pb-5 leading-relaxed">Domestic orders ship within 24 hours and arrive in 3–5 business days. International shipping covers 60+ countries with 7–14 business day delivery. Express options available at checkout. Full tracking on all orders.</p></div>
+      </div>
+
+      <div class="faq-item rounded-2xl reveal" id="f3">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq('f3')">
+          <span class="font-space font-semibold text-white text-sm sm:text-base pr-4">What does the 2-year warranty cover?</span>
+          <svg class="w-5 h-5 text-purple-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body px-5"><p class="text-white/58 text-sm font-inter pb-5 leading-relaxed">Covers all manufacturing defects, driver failures, microphone issues, and connectivity problems. Physical damage from drops/water not covered. Email us a photo/video of the issue and we ship a replacement within 48 hours — no returns needed.</p></div>
+      </div>
+
+      <div class="faq-item rounded-2xl reveal" id="f4">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq('f4')">
+          <span class="font-space font-semibold text-white text-sm sm:text-base pr-4">Can I return the product if I'm not satisfied?</span>
+          <svg class="w-5 h-5 text-purple-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body px-5"><p class="text-white/58 text-sm font-inter pb-5 leading-relaxed">Absolutely. 30-day no-questions-asked return policy. Contact support, we'll send a prepaid label, and process a full refund within 3–5 business days of receiving the item. Customer satisfaction is our #1 priority.</p></div>
+      </div>
+
+      <div class="faq-item rounded-2xl reveal" id="f5">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq('f5')">
+          <span class="font-space font-semibold text-white text-sm sm:text-base pr-4">Does RGB lighting drain the battery faster?</span>
+          <svg class="w-5 h-5 text-purple-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body px-5"><p class="text-white/58 text-sm font-inter pb-5 leading-relaxed">RGB on = 22 hours. RGB off = 30 hours. The NEXUS companion app lets you customize RGB patterns, brightness, and auto-disable timers. You're always in control of the tradeoff.</p></div>
+      </div>
+
+      <div class="faq-item rounded-2xl reveal" id="f6">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq('f6')">
+          <span class="font-space font-semibold text-white text-sm sm:text-base pr-4">How do I set up 7.1 surround sound on PC?</span>
+          <svg class="w-5 h-5 text-purple-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body px-5"><p class="text-white/58 text-sm font-inter pb-5 leading-relaxed">Plug in the USB dongle, download NEXUS Control Center (link in box), enable "7.1 Spatial Audio" with one click. The app includes EQ presets for FPS, RPG, Music, and Anime modes — tuned by professional audio engineers.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order" class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-38"></div>
+  <div class="orb orb-p w-[500px] h-[500px] top-0 left-1/2 -translate-x-1/2 opacity-18"></div>
+  <div class="orb orb-c w-[300px] h-[300px] -bottom-10 -right-10 opacity-18"></div>
+
+  <div class="relative max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12 reveal">
+      <div class="inline-flex items-center gap-2 bdg bdg-p mb-4">SECURE CHECKOUT</div>
+      <h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white mb-4">Claim Your <span class="g-mixed">NEXUS GEAR</span></h2>
+      <p class="text-white/48 font-inter">Fill in your details and we'll take care of the rest.</p>
+
+      <div class="inline-flex items-center gap-4 mt-6 nb-purple bg-[rgba(13,13,32,0.5)] rounded-2xl px-6 py-4 backdrop-blur-sm">
+        <div class="text-left">
+          <div class="text-white/38 text-xs font-orbitron tracking-widest">ORDER TOTAL</div>
+          <div id="form-price" class="price-main">$89.99</div>
+        </div>
+        <div class="w-px h-10 bg-white/10"></div>
+        <div class="text-left">
+          <div class="text-white/38 text-xs font-orbitron tracking-widest">YOU SAVE</div>
+          <div id="form-save" class="font-orbitron font-bold text-green-400 text-xl">$60.00</div>
+        </div>
+        <div class="w-px h-10 bg-white/10"></div>
+        <div><span class="bdg bdg-g">FREE SHIP</span></div>
+      </div>
+    </div>
+
+    <form id="order-form" class="nb-purple bg-[rgba(13,13,32,0.5)] backdrop-blur-sm rounded-3xl p-6 sm:p-8 reveal" onsubmit="submitOrder(event)">
+
+      <div class="mb-5">
+        <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">PRODUCT *</label>
+        <select id="f-product" class="f-input f-select w-full rounded-xl px-4 py-3 text-sm font-space" onchange="refreshSummary()">
+          <option value="NEXUS PRO X1 — Phantom Edition|89.99|60.00">NEXUS PRO X1 — Phantom Edition · $89.99 (Best Seller)</option>
+          <option value="NEXUS ELITE X2 — Crimson Wave|119.99|69.00">NEXUS ELITE X2 — Crimson Wave · $119.99</option>
+          <option value="NEXUS VOID X3 — Celestial Blue|74.99|54.00">NEXUS VOID X3 — Celestial Blue · $74.99 (Wireless)</option>
+          <option value="NEXUS ULTRA X4 — Sakura Limited|139.99|79.00">NEXUS ULTRA X4 — Sakura Limited · $139.99 (Limited Ed.)</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">FULL NAME *</label>
+          <input type="text" id="f-name" class="f-input w-full rounded-xl px-4 py-3 text-sm font-space" placeholder="e.g. Kirito Kazuto" required />
+        </div>
+        <div>
+          <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">PHONE NUMBER *</label>
+          <input type="tel" id="f-phone" class="f-input w-full rounded-xl px-4 py-3 text-sm font-space" placeholder="+1 234 567 8900" required />
+        </div>
+        <div>
+          <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">QUANTITY *</label>
+          <div class="flex items-center gap-2">
+            <button type="button" class="qty-btn" onclick="changeQty('form',-1)">−</button>
+            <input type="number" id="f-qty" class="f-input flex-1 text-center rounded-xl px-2 py-3 text-sm font-orbitron font-bold" value="1" min="1" max="10" readonly />
+            <button type="button" class="qty-btn" onclick="changeQty('form',1)">+</button>
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">DELIVERY ADDRESS *</label>
+          <input type="text" id="f-addr" class="f-input w-full rounded-xl px-4 py-3 text-sm font-space" placeholder="Street address, Apt/Unit" required />
+        </div>
+        <div>
+          <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">CITY *</label>
+          <input type="text" id="f-city" class="f-input w-full rounded-xl px-4 py-3 text-sm font-space" placeholder="City" required />
+        </div>
+        <div>
+          <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">DELIVERY AREA *</label>
+          <select id="f-area" class="f-input f-select w-full rounded-xl px-4 py-3 text-sm font-space" required>
+            <option value="">Select area…</option>
+            <option value="USA — Domestic">USA — Domestic (3–5 days)</option>
+            <option value="Canada">Canada (5–7 days)</option>
+            <option value="UK / Europe">UK / Europe (7–10 days)</option>
+            <option value="Japan / South Korea">Japan / South Korea (7–10 days)</option>
+            <option value="Southeast Asia">Southeast Asia (7–12 days)</option>
+            <option value="Middle East">Middle East (10–14 days)</option>
+            <option value="Australia / NZ">Australia / NZ (10–14 days)</option>
+            <option value="Rest of World">Rest of World (14+ days)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-orbitron tracking-widest text-white/42 mb-2">ORDER NOTES <span class="text-white/22">(optional)</span></label>
+          <textarea id="f-notes" class="f-input w-full rounded-xl px-4 py-3 text-sm font-space resize-none" rows="3" placeholder="Special instructions, color preference, gift wrapping…"></textarea>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="nb-cyan rounded-2xl p-4 mb-6">
+        <div class="flex justify-between mb-2"><span class="text-white/48 text-sm font-inter">Subtotal</span><span id="sum-sub" class="text-white font-space font-semibold text-sm">$89.99</span></div>
+        <div class="flex justify-between mb-2"><span class="text-white/48 text-sm font-inter">Shipping</span><span class="text-green-400 font-space font-semibold text-sm">FREE</span></div>
+        <div class="h-px bg-white/7 my-3"></div>
+        <div class="flex justify-between"><span class="text-white font-space font-bold">Total</span><span id="sum-total" class="font-orbitron font-black text-lg g-mixed">$89.99</span></div>
+      </div>
+
+      <button type="submit" id="sub-btn" class="btn-p w-full text-white font-bold text-base py-4 rounded-2xl font-space tracking-wide flex items-center justify-center gap-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span id="sub-txt">Place Order — Secure Checkout</span>
+      </button>
+
+      <p class="text-center text-white/28 text-xs mt-4 font-inter flex items-center justify-center gap-2">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        256-bit SSL encryption · PCI DSS Compliant · Your data is protected
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/5 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-10">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-7 h-7 rounded bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="font-orbitron font-black text-base tracking-widest"><span class="g-purple">NEXUS</span><span class="g-cyan">GEAR</span></span>
+        </div>
+        <p class="text-white/38 text-sm font-inter leading-relaxed">Premium anime &amp; gaming accessories. Engineered for those who live to compete and immerse.</p>
+      </div>
+      <div>
+        <h4 class="font-orbitron text-xs tracking-widest text-white/42 mb-4">NAVIGATE</h4>
+        <div class="flex flex-col gap-2">
+          <a href="#products" class="text-white/42 hover:text-white text-sm font-inter transition-colors">Products</a>
+          <a href="#features" class="text-white/42 hover:text-white text-sm font-inter transition-colors">Features</a>
+          <a href="#reviews"  class="text-white/42 hover:text-white text-sm font-inter transition-colors">Reviews</a>
+          <a href="#faq"      class="text-white/42 hover:text-white text-sm font-inter transition-colors">FAQ</a>
+          <a href="#order"    class="text-white/42 hover:text-white text-sm font-inter transition-colors">Order Now</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-orbitron text-xs tracking-widest text-white/42 mb-4">SUPPORT</h4>
+        <div class="flex flex-col gap-2 mb-5">
+          <span class="text-white/42 text-sm font-inter">support@nexusgear.gg</span>
+          <span class="text-white/42 text-sm font-inter">Discord: nexusgear.gg/discord</span>
+          <span class="text-white/42 text-sm font-inter">Response: &lt; 2 hours</span>
+        </div>
+        <div class="flex gap-3">
+          <a href="#" class="w-8 h-8 rounded-lg border border-white/9 flex items-center justify-center text-white/35 hover:text-purple-400 hover:border-purple-500/35 transition-all" aria-label="Twitter"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+          <a href="#" class="w-8 h-8 rounded-lg border border-white/9 flex items-center justify-center text-white/35 hover:text-cyan-400 hover:border-cyan-500/35 transition-all" aria-label="Discord"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057.102 18.08.116 18.1.135 18.116a19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.095.252-.194.372-.292a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="ndiv mb-6"></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-white/22 text-xs font-inter">
+      <span>© 2025 NEXUS GEAR. All rights reserved.</span>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white/45 transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white/45 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS OVERLAY -->
+<div id="overlay" onclick="closeOverlay(event)">
+  <div class="max-w-lg w-full mx-4 nb-purple bg-[rgba(13,13,32,0.96)] rounded-3xl p-8 text-center backdrop-blur-xl relative overflow-hidden" onclick="event.stopPropagation()">
+    <div class="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+      <div class="orb orb-p w-64 h-64 top-0 left-0 opacity-28"></div>
+      <div class="orb orb-c w-48 h-48 bottom-0 right-0 opacity-18"></div>
+    </div>
+    <div class="relative z-10">
+      <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center mx-auto mb-6 pulse-ring" style="box-shadow:0 0 36px rgba(168,85,247,0.38)">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="bdg bdg-g mb-4 inline-flex">ORDER CONFIRMED</div>
+      <h3 class="font-orbitron font-black text-2xl text-white mb-2">You're Locked In!</h3>
+      <p class="text-white/55 font-inter text-sm mb-1">Your NEXUS GEAR order has been placed.</p>
+      <p id="ov-ref" class="text-white/35 text-xs font-space mb-8"></p>
+      <div id="ov-details" class="nb-cyan rounded-2xl p-4 mb-6 text-left text-sm font-space text-white/75 space-y-2"></div>
+      <button onclick="closeOverlay()" class="btn-p text-white font-bold px-8 py-3 rounded-xl font-space w-full">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  // ── State
+  const qty = { sect: 1, form: 1 };
+
+  // ── Mobile menu
+  const mobBtn  = document.getElementById('mob-btn');
+  const mobMenu = document.getElementById('mob-menu');
+  const icoOpen  = document.getElementById('ico-open');
+  const icoClose = document.getElementById('ico-close');
+  mobBtn.addEventListener('click', () => {
+    const hidden = mobMenu.classList.toggle('hidden');
+    icoOpen.classList.toggle('hidden', !hidden);
+    icoClose.classList.toggle('hidden', hidden);
+  });
+  function closeMob() {
+    mobMenu.classList.add('hidden');
+    icoOpen.classList.remove('hidden');
+    icoClose.classList.add('hidden');
+  }
+
+  // ── Particles
+  (function() {
+    const c = document.getElementById('ptcls');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.classList.add('ptcl');
+      const s = Math.random() * 3 + 1;
+      const col = Math.random() > .5 ? 'rgba(168,85,247,.5)' : 'rgba(34,211,238,.4)';
+      p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-8px;background:${col};animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*8}s;box-shadow:0 0 ${s*3}px ${col};`;
+      c.appendChild(p);
+    }
+  })();
+
+  // ── Scroll reveal
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), i * 55);
+        ro.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.09, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // ── Product card selection
+  function pickProduct(card, name, priceStr) {
+    document.querySelectorAll('.p-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    document.getElementById('sel-name').textContent = name;
+    document.getElementById('sel-price').textContent = '$' + priceStr;
+
+    // Sync form dropdown
+    const sel = document.getElementById('f-product');
+    for (let opt of sel.options) {
+      if (opt.value.split('|')[1] === priceStr) { sel.value = opt.value; break; }
+    }
+    refreshSummary();
+  }
+
+  // ── Qty controls
+  function changeQty(ctx, delta) {
+    qty[ctx] = Math.max(1, Math.min(10, qty[ctx] + delta));
+    if (ctx === 'sect') {
+      document.getElementById('qty-sect').textContent = qty.sect;
+    } else {
+      document.getElementById('f-qty').value = qty.form;
+      refreshSummary();
+    }
+  }
+
+  // ── Refresh order summary
+  function refreshSummary() {
+    const parts = document.getElementById('f-product').value.split('|');
+    const price = parseFloat(parts[1] || '89.99');
+    const save  = parseFloat(parts[2] || '60.00');
+    const total = (price * qty.form).toFixed(2);
+    const savedTotal = (save * qty.form).toFixed(2);
+
+    document.getElementById('sum-sub').textContent   = '$' + total;
+    document.getElementById('sum-total').textContent = '$' + total;
+    document.getElementById('form-price').textContent = '$' + total;
+    document.getElementById('form-save').textContent  = '$' + savedTotal;
+  }
+
+  // ── FAQ
+  function toggleFaq(id) {
+    const el   = document.getElementById(id);
+    const body = el.querySelector('.faq-body');
+    const icon = el.querySelector('.faq-icon');
+    const open = el.classList.toggle('open');
+    body.classList.toggle('open', open);
+    icon.style.transform = open ? 'rotate(45deg)' : 'rotate(0)';
+  }
+
+  // ── Order submit
+  function submitOrder(e) {
+    e.preventDefault();
+    const btn  = document.getElementById('sub-btn');
+    const txt  = document.getElementById('sub-txt');
+    btn.disabled = true;
+    txt.textContent = 'Processing…';
+    btn.style.opacity = '.72';
+
+    const parts    = document.getElementById('f-product').value.split('|');
+    const product  = parts[0];
+    const unitPrice= parseFloat(parts[1] || '89.99');
+    const q        = parseInt(document.getElementById('f-qty').value);
+    const total    = (unitPrice * q).toFixed(2);
+
+    const order = {
+      orderId:   'NXG-' + Date.now().toString(36).toUpperCase(),
+      timestamp: new Date().toLocaleString(),
+      customer: {
+        name:         document.getElementById('f-name').value.trim(),
+        phone:        document.getElementById('f-phone').value.trim(),
+        address:      document.getElementById('f-addr').value.trim(),
+        city:         document.getElementById('f-city').value.trim(),
+        deliveryArea: document.getElementById('f-area').value,
+        notes:        document.getElementById('f-notes').value.trim() || 'None',
+      },
+      order: {
+        product,
+        quantity:  q,
+        unitPrice: '$' + unitPrice.toFixed(2),
+        shipping:  'FREE',
+        total:     '$' + total,
+      },
+      status: 'CONFIRMED — Awaiting fulfillment',
+    };
+
+    setTimeout(() => {
+      // ✅ Beautiful console output
+      console.groupCollapsed(
+        '%c🎮 NEXUS GEAR  %cORDER RECEIVED  %c' + order.orderId,
+        'background:#7c3aed;color:#fff;font-weight:bold;padding:3px 10px;border-radius:4px 0 0 4px;font-family:monospace;font-size:13px',
+        'background:#a855f7;color:#fff;font-weight:bold;padding:3px 10px;font-family:monospace;font-size:13px',
+        'background:#06b6d4;color:#fff;font-weight:bold;padding:3px 10px;border-radius:0 4px 4px 0;font-family:monospace;font-size:13px'
+      );
+      console.log('%c📋 FULL ORDER OBJECT', 'color:#c084fc;font-weight:bold;font-size:12px;font-family:monospace');
+      console.log(order);
+      console.log('%c👤 CUSTOMER DETAILS', 'color:#22d3ee;font-weight:bold;font-size:12px;font-family:monospace');
+      console.table(order.customer);
+      console.log('%c🛒 ORDER LINE ITEMS', 'color:#c084fc;font-weight:bold;font-size:12px;font-family:monospace');
+      console.table(order.order);
+      console.log('%c✅ STATUS: ' + order.status, 'color:#4ade80;font-weight:bold;font-family:monospace;font-size:13px');
+      console.groupEnd();
+
+      showOverlay(order);
+
+      // Reset
+      document.getElementById('order-form').reset();
+      qty.form = 1;
+      refreshSummary();
+      btn.disabled = false;
+      txt.textContent = 'Place Order — Secure Checkout';
+      btn.style.opacity = '1';
+    }, 1100);
+  }
+
+  function showOverlay(data) {
+    document.getElementById('ov-ref').textContent = 'Order ' + data.orderId + ' · ' + data.timestamp;
+    document.getElementById('ov-details').innerHTML =
+      `<div class="flex justify-between"><span class="text-white/38">Product</span><span>${data.order.product}</span></div>
+       <div class="flex justify-between"><span class="text-white/38">Qty</span><span>${data.order.quantity}</span></div>
+       <div class="flex justify-between"><span class="text-white/38">Shipping</span><span class="text-green-400">${data.order.shipping}</span></div>
+       <div class="flex justify-between pt-2 border-t border-white/7"><span class="text-white/38">Total</span><span style="background:linear-gradient(135deg,#c084fc,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:Orbitron,sans-serif;font-weight:800">${data.order.total}</span></div>
+       <div class="flex justify-between"><span class="text-white/38">Deliver to</span><span>${data.customer.deliveryArea}</span></div>`;
+    document.getElementById('overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOverlay(e) {
+    if (e && e.currentTarget !== e.target) return;
+    document.getElementById('overlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // ── Navbar scroll
+  const navEl = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    navEl.style.background = window.scrollY > 55
+      ? 'rgba(6,6,16,0.97)'
+      : 'rgba(6,6,16,0.82)';
+    navEl.style.borderBottomColor = window.scrollY > 55
+      ? 'rgba(168,85,247,0.14)'
+      : 'rgba(255,255,255,0.05)';
+  }, { passive: true });
+
+  // ── Init
+  refreshSummary();
+</script>
+
+</body>
+</html>
